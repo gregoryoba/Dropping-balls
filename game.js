@@ -200,13 +200,6 @@ function update() {
         }
     }
 
-    /* částice */
-    for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.y  -= 1.2;
-        p.life -= 1;
-        if (p.life <= 0) particles.splice(i, 1);
-    }
 }
 
 /* ── Vykreslení ── */
