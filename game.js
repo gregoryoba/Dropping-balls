@@ -194,7 +194,6 @@ function update() {
         /* zmeškání */
         if (b.y - b.radius > canvas.height) {
             missed += 1;
-            spawnParticles(b.x, canvas.height - 30, '#e57373', '✕');
             balls.splice(i, 1);
             updateHUD();
             if (missed >= MAX_MISSED) { endGame(); return; }
@@ -218,9 +217,6 @@ function draw() {
     /* pozadí */
     ctx.fillStyle = '#0a0a1a';
     ctx.fillRect(0, 0, W, H);
-
-    /* hvězdičky (statické, seed z indexu) */
-    drawStars(W, H);
 
     /* platforma */
     const platformY = H - PLATFORM_H;
@@ -273,22 +269,6 @@ const STARS = (function() {
     }
     return arr;
 }());
-
-function drawStars(W, H) {
-    STARS.forEach(function(s) {
-        ctx.fillStyle   = '#ffffff';
-        ctx.globalAlpha = s.a;
-        ctx.beginPath();
-        ctx.arc(s.x * W, s.y * (H - 30), s.r, 0, Math.PI * 2);
-        ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-}
-
-/* částice */
-function spawnParticles(x, y, color, text) {
-    particles.push({ x: x - 14, y: y, color: color, text: text, life: 40 });
-}
 
 /* ── HUD ── */
 function updateHUD() {
