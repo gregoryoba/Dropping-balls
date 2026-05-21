@@ -186,7 +186,6 @@ function update() {
             const pts = Math.round(b.points * DIFFICULTY_SETTINGS[difficulty].multiplier);
             score    += pts;
             caught   += 1;
-           // spawnParticles(b.x, playerTop, b.color, '+' + pts);
             balls.splice(i, 1);
             updateHUD();
             continue;
