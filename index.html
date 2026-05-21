@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ball Drop – Hra</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">⬤ Ball Drop</div>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Hra</a></li>
+        <li><a href="rules.html">Pravidla</a></li>
+        <li><a href="controls.html">Ovládání</a></li>
+    </ul>
+</nav>
+
+<main class="game-main">
+    <div id="overlay" class="overlay">
+        <div class="overlay-box" id="menu-box">
+            <h1 class="game-title">⬤ Ball Drop</h1>
+            <p class="game-sub">Chytej padající koule</p>
+            <div class="menu-form">
+                <label for="player-name">Tvoje jméno</label>
+                <input type="text" id="player-name" maxlength="20" placeholder="Hráč" autocomplete="off" />
+                <span class="input-error" id="name-error"></span>
+                <label for="difficulty">Obtížnost</label>
+                <select id="difficulty">
+                    <option value="easy">Snadná</option>
+                    <option value="normal" selected>Normální</option>
+                    <option value="hard">Těžká</option>
+                </select>
+                <button class="btn-primary" id="btn-start" onclick="startGame()">Začít hru</button>
+                <a href="rules.html" class="btn-ghost">Pravidla &amp; Ovládání</a>
+            </div>
+            <p class="school-tag">Školní projekt · 2026 </p>
+        </div>
+
+        <div class="overlay-box hidden" id="gameover-box">
+            <h2 class="go-title">Konec hry</h2>
+            <p class="go-sub" id="go-name"></p>
+            <div class="go-stats">
+                <div class="stat-card"><span class="stat-label">Skóre</span><span class="stat-val" id="go-score">0</span></div>
+                <div class="stat-card"><span class="stat-label">Chyceno</span><span class="stat-val" id="go-caught">0</span></div>
+                <div class="stat-card"><span class="stat-label">Minuty</span><span class="stat-val" id="go-missed">0</span></div>
+                <div class="stat-card"><span class="stat-label">Čas</span><span class="stat-val" id="go-time">0s</span></div>
+            </div>
+            <div class="go-buttons">
+                <button class="btn-primary" onclick="restartGame()">Hrát znovu</button>
+                <button class="btn-ghost" onclick="backToMenu()">Hlavní menu</button>
+            </div>
+            <p class="school-tag">Školní projekt</p>
+        </div>
+    </div>
+
+    <div id="hud" class="hud hidden">
+        <span class="hud-item">👤 <span id="hud-name"></span></span>
+        <span class="hud-item">⬤ <span id="hud-score">0</span></span>
+        <span class="hud-item">❌ <span id="hud-missed">0</span>/3</span>
+        <span class="hud-item">⏱ <span id="hud-time">0s</span></span>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+</main>
+
+<footer class="footer">
+    <span>⬤ Ball Drop &mdash; Školní projekt &mdash; 2026</span>
+</footer>
+
+<script src="game.js"></script>
+<script>
+    document.getElementById('cur-date').textContent = new Date().toLocaleDateString('cs-CZ');
+</script>
+</body>
+</html>

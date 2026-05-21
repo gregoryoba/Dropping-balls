@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ball Drop – Pravidla</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">⬤ Ball Drop</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Hra</a></li>
+        <li><a href="rules.html" class="active">Pravidla</a></li>
+        <li><a href="controls.html">Ovládání</a></li>
+    </ul>
+</nav>
+
+<main class="content-main">
+    <div class="content-card">
+        <h1 class="page-title">Pravidla hry</h1>
+        <p class="page-intro">Jednoduchá hra, jasná pravidla. Přečti si je, ať víš do čeho jdeš.</p>
+
+        <div class="rules-grid">
+            <div class="rule-item">
+                <div class="rule-icon">⬤</div>
+                <div>
+                    <h3>Padající koule</h3>
+                    <p>Z horní části obrazovky padají koule různých barev a rychlostí. Každá má svoji hodnotu — vzácnější barva = více bodů.</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">🧍</div>
+                <div>
+                    <h3>Hráč na platformě</h3>
+                    <p>Pohybuješ se po dolní platformě doleva a doprava. Kouli chytneš tak, že pod ní dojdeš — stačí se jí dotknout shora.</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">✅</div>
+                <div>
+                    <h3>Bodování</h3>
+                    <p>Každá zachycená koule přidá body. Čím vyšší obtížnost, tím rychlejší koule a větší bonus za každé chycení.</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">❌</div>
+                <div>
+                    <h3>Chyba</h3>
+                    <p>Pokud koule dopadne na zem bez chycení, dostaneš chybu. Po třech chybách hra končí.</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">⏱</div>
+                <div>
+                    <h3>Čas</h3>
+                    <p>Hra měří čas od prvního spuštění. Na konci vidíš, jak dlouho jsi vydržel a kolik koulí jsi chytil.</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">🎯</div>
+                <div>
+                    <h3>Cíl</h3>
+                    <p>Chyť co nejvíce koulí a nasbírej co nejvíce bodů než uděláš tři chyby. Snaž se překonat vlastní rekord.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="difficulty-table">
+            <h2>Obtížnosti</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Obtížnost</th>
+                    <th>Rychlost koulí</th>
+                    <th>Spawn interval</th>
+                    <th>Bonus bodů</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><span class="badge badge-easy">Snadná</span></td>
+                    <td>Pomalá</td>
+                    <td>1.8 s</td>
+                    <td>×1</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-normal">Normální</span></td>
+                    <td>Střední</td>
+                    <td>1.3 s</td>
+                    <td>×1.5</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-hard">Těžká</span></td>
+                    <td>Rychlá</td>
+                    <td>0.9 s</td>
+                    <td>×2</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="index.html" class="btn-primary inline-btn">Hrát hru</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <span>⬤ Ball Drop &mdash; Školní projekt &mdash; 2026</span>
+</footer>
+</body>
+</html>

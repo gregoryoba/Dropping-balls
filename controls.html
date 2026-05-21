@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ball Drop – Ovládání</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">⬤ Ball Drop</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Hra</a></li>
+        <li><a href="rules.html">Pravidla</a></li>
+        <li><a href="controls.html" class="active">Ovládání</a></li>
+    </ul>
+</nav>
+
+<main class="content-main">
+    <div class="content-card">
+        <h1 class="page-title">Ovládání</h1>
+        <p class="page-intro">Hra se ovládá klávesnicí. Rozhraní je plně přístupné i myší.</p>
+
+        <div class="controls-visual">
+            <div class="key-group">
+                <div class="key-cap">A</div>
+                <span class="key-desc">Pohyb doleva</span>
+            </div>
+            <div class="key-spacer">+</div>
+            <div class="key-group">
+                <div class="key-cap">D</div>
+                <span class="key-desc">Pohyb doprava</span>
+            </div>
+        </div>
+
+        <div class="controls-list">
+            <div class="ctrl-row">
+                <span class="ctrl-key"><kbd>A</kbd></span>
+                <span class="ctrl-action">Pohyb hráče doleva</span>
+            </div>
+            <div class="ctrl-row">
+                <span class="ctrl-key"><kbd>D</kbd></span>
+                <span class="ctrl-action">Pohyb hráče doprava</span>
+            </div>
+            <div class="ctrl-row">
+                <span class="ctrl-key"><kbd>←</kbd></span>
+                <span class="ctrl-action">Pohyb doleva (šipka)</span>
+            </div>
+            <div class="ctrl-row">
+                <span class="ctrl-key"><kbd>→</kbd></span>
+                <span class="ctrl-action">Pohyb doprava (šipka)</span>
+            </div>
+            <div class="ctrl-row">
+                <span class="ctrl-key"><kbd>Esc</kbd></span>
+                <span class="ctrl-action">Zpět do menu (ukončí hru)</span>
+            </div>
+        </div>
+
+        <div class="test-area">
+            <h2>Vyzkoušej ovládání</h2>
+            <p class="test-desc">Stiskni klávesu A nebo D a sleduj, jak hráč reaguje:</p>
+            <div class="test-canvas-wrap">
+                <canvas id="test-canvas" width="500" height="100"></canvas>
+                <div class="test-hint" id="test-hint">Stiskni A nebo D...</div>
+            </div>
+            <div class="test-controls">
+                <button class="btn-ghost" onmousedown="testMoveLeft()" ontouchstart="testMoveLeft()">◀ Doleva (A)</button>
+                <button class="btn-ghost" onmousedown="testMoveRight()" ontouchstart="testMoveRight()">Doprava (D) ▶</button>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn-primary inline-btn">Hrát hru</a>
+    </div>
+</main>
+
+<footer class="footer">
+    <span>⬤ Ball Drop &mdash; Školní projekt &mdash; 2026</span>
+</footer>
+
+<script>
+    'use strict';
+    const tc = document.getElementById('test-canvas');
+    const tctx = tc.getContext('2d');
+    const hint = document.getElementById('test-hint');
+    let tx = 250;
+    const W = tc.width;
+    const PLAYER_W = 50, PLAYER_H = 14;
+
+    function drawTest() {
+        tctx.clearRect(0, 0, W, tc.height);
+        tctx.fillStyle = '#1a1a2e';
+        tctx.fillRect(0, 0, W, tc.height);
+        tctx.fillStyle = '#e2e2e2';
+        tctx.fillRect(0, tc.height - 8, W, 8);
+        tctx.fillStyle = '#4fc3f7';
+        const px = Math.max(PLAYER_W / 2, Math.min(W - PLAYER_W / 2, tx));
+        tctx.beginPath();
+        tctx.roundRect(px - PLAYER_W / 2, tc.height - 8 - PLAYER_H, PLAYER_W, PLAYER_H, 4);
+        tctx.fill();
+    }
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function testMoveLeft() {
+        tx = clamp(tx - 60, PLAYER_W / 2, W - PLAYER_W / 2);
+        hint.textContent = '← Pohyb doleva';
+        drawTest();
+    }
+    function testMoveRight() {
+        tx = clamp(tx + 60, PLAYER_W / 2, W - PLAYER_W / 2);
+        hint.textContent = 'Pohyb doprava →';
+        drawTest();
+    }
+
+    document.addEventListener('keydown', function(e) {
+        try {
+            if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') testMoveLeft();
+            else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') testMoveRight();
+        } catch (err) {
+            console.error('Chyba ovládání:', err);
+        }
+    });
+
+    drawTest();
+</script>
+</body>
+</html>

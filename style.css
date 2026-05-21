@@ -1,0 +1,603 @@
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg:        #ffffff;
+    --bg2:       #f8f8f8;
+    --bg3:       #f0f0f0;
+    --accent:    #1a1a1a;
+    --accent2:   #444444;
+    --text:      #1a1a1a;
+    --text-muted:#666666;
+    --border:    #e0e0e0;
+    --radius:    8px;
+    --radius-sm: 4px;
+    --font:      'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Consolas', 'Courier New', monospace;
+    --nav-h:     52px;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    gap: 2rem;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0.25rem;
+    margin-left: auto;
+}
+
+.nav-links a {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-links a:hover {
+    background: var(--bg3);
+    color: var(--text);
+}
+
+.nav-links a.active {
+    background: var(--bg3);
+    color: var(--text);
+}
+
+/* ============================================================
+   GAME PAGE
+   ============================================================ */
+.game-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+}
+
+#game-canvas {
+    display: block;
+    background: var(--bg2);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.9);
+    z-index: 10;
+    padding-top: var(--nav-h);
+}
+
+.overlay-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    width: min(400px, 92vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.overlay-box.hidden {
+    display: none;
+}
+
+.game-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.game-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 300px;
+}
+
+/* ---------- Menu form ---------- */
+.menu-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.menu-form label {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+}
+
+.menu-form input[type="text"],
+.menu-form select {
+    width: 100%;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font);
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.menu-form input[type="text"]:focus,
+.menu-form select:focus {
+    border-color: var(--text);
+}
+
+.input-error {
+    font-size: 12px;
+    color: #c0392b;
+    text-align: left;
+    min-height: 16px;
+    display: block;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    transition: opacity 0.15s;
+}
+
+.btn-primary:hover {
+    opacity: 0.8;
+}
+
+.btn-primary:active {
+    opacity: 0.65;
+}
+
+.btn-ghost {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-family: var(--font);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.btn-ghost:hover {
+    background: var(--bg3);
+    color: var(--text);
+}
+
+.inline-btn {
+    width: auto;
+    display: inline-block;
+    padding: 10px 28px;
+}
+
+/* ---------- School tag ---------- */
+.school-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ---------- HUD ---------- */
+.hud {
+    position: absolute;
+    top: calc(var(--nav-h) + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 18px;
+    z-index: 5;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.hud.hidden { display: none; }
+
+.hud-item { color: var(--text-muted); }
+.hud-item span { color: var(--text); }
+
+/* ---------- Game over box ---------- */
+.go-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.go-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.go-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+}
+
+.stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.go-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* ============================================================
+   CONTENT PAGES (rules, controls)
+   ============================================================ */
+.content-main {
+    min-height: 100vh;
+    padding: calc(var(--nav-h) + 2rem) 1.5rem 4rem;
+    display: flex;
+    justify-content: center;
+}
+
+.content-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    width: min(680px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    height: fit-content;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.page-intro {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: -0.75rem;
+}
+
+/* ---------- Rules grid ---------- */
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.rule-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+}
+
+.rule-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+.rule-item h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+}
+
+.rule-item p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ---------- Difficulty table ---------- */
+.difficulty-table h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.difficulty-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.difficulty-table th,
+.difficulty-table td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.difficulty-table th {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.difficulty-table tr:last-child td { border-bottom: none; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-easy   { background: #e8f5e9; color: #2e7d32; }
+.badge-normal { background: #f0f0f0; color: #444444; }
+.badge-hard   { background: #fdecea; color: #c62828; }
+
+/* ---------- Controls ---------- */
+.controls-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.key-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.key-cap {
+    width: 48px;
+    height: 48px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-bottom-width: 3px;
+    border-radius: var(--radius-sm);
+    font-size: 18px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.key-spacer {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-top: -20px;
+}
+
+.key-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.controls-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+}
+
+.ctrl-row:last-child { border-bottom: none; }
+.ctrl-row:hover { background: var(--bg2); }
+
+.ctrl-key {
+    flex-shrink: 0;
+    width: 80px;
+}
+
+kbd {
+    display: inline-block;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text);
+}
+
+.ctrl-action {
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* ---------- Test area ---------- */
+.test-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.test-area h2 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.test-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.test-canvas-wrap {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+#test-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bg2);
+}
+
+.test-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.test-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.test-controls .btn-ghost {
+    flex: 1;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 520px) {
+    .navbar { padding: 0 1rem; gap: 1rem; }
+    .nav-brand { font-size: 14px; }
+    .nav-links a { padding: 5px 8px; font-size: 13px; }
+    .overlay-box { padding: 1.5rem 1rem; }
+    .game-title { font-size: 22px; }
+    .hud { gap: 0.75rem; padding: 5px 12px; font-size: 12px; }
+    .content-card { padding: 1.5rem 1rem; }
+    .controls-visual { gap: 1rem; }
+}
